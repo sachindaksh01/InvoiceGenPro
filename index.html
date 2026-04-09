@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GST Invoice Generator – Amar Tatv Pharmacy</title>
+  <meta name="description" content="Professional GST Tax Invoice Generator with Interstate/Intrastate IGST/CGST/SGST calculation for Indian businesses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ═══════════════ APP SHELL ═══════════════ -->
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR FORM ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">📄</div>
+        <div>
+          <div class="brand-title">InvoiceGen Pro</div>
+          <div class="brand-sub">GST Compliant · India</div>
+        </div>
+        <button class="toggle-btn" id="sidebarToggle" title="Collapse sidebar">&#9776;</button>
+      </div>
+
+      <!-- ── Seller Details ── -->
+      <section class="form-section" id="sec-seller">
+        <div class="section-header" onclick="toggleSection('sec-seller')">
+          <span class="section-icon">🏢</span>
+          <span>Seller / Supplier</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body">
+          <div class="field-row">
+            <div class="field">
+              <label>Company Name <span class="req">*</span></label>
+              <input id="sellerName" placeholder="e.g. Amar Tatv Pharmacy" value="Amar Tatv Pharmacy" />
+            </div>
+            <div class="field">
+              <label>Phone</label>
+              <input id="sellerPhone" placeholder="Phone" value="8126300400" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Email</label>
+              <input id="sellerEmail" type="email" placeholder="email@company.com" value="amartatv@gmail.com" />
+            </div>
+            <div class="field">
+              <label>GSTIN <span class="req">*</span></label>
+              <input id="sellerGstin" placeholder="15-char GSTIN" value="09ABRFA9484C1ZX" maxlength="15" style="text-transform:uppercase" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Drug Lic. No. 1</label>
+              <input id="sellerDrug1" placeholder="Drug Licence No." value="" />
+            </div>
+            <div class="field">
+              <label>Drug Lic. No. 2</label>
+              <input id="sellerDrug2" placeholder="Drug Licence No. 2" value="" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Address</label>
+            <textarea id="sellerAddress" rows="2">NEW GOVINDPURI 1282/1 KANKER KHERA MEERUT</textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>State <span class="req">*</span></label>
+              <select id="sellerState">
+                <option value="">— Select State —</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>State Code</label>
+              <input id="sellerStateCode" placeholder="e.g. 09" readonly />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Invoice Meta ── -->
+      <section class="form-section" id="sec-invoice">
+        <div class="section-header" onclick="toggleSection('sec-invoice')">
+          <span class="section-icon">🧾</span>
+          <span>Invoice Details</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body">
+          <div class="field-row">
+            <div class="field">
+              <label>Invoice No. <span class="req">*</span></label>
+              <input id="invoiceNo" placeholder="INV-001" value="128" />
+            </div>
+            <div class="field">
+              <label>Invoice Date <span class="req">*</span></label>
+              <input id="invoiceDate" type="date" value="2026-04-09" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Due Date</label>
+              <input id="dueDate" type="date" />
+            </div>
+            <div class="field">
+              <label>Supply Type</label>
+              <select id="supplyType">
+                <option value="intrastate">Intrastate (CGST + SGST)</option>
+                <option value="interstate">Interstate (IGST)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Payment Terms</label>
+              <input id="paymentTerms" placeholder="e.g. Net 30 days" value="Due on receipt" />
+            </div>
+            <div class="field">
+              <label>PO / Reference No.</label>
+              <input id="poNumber" placeholder="PO/Ref No." />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Bill To ── -->
+      <section class="form-section" id="sec-buyer">
+        <div class="section-header" onclick="toggleSection('sec-buyer')">
+          <span class="section-icon">👤</span>
+          <span>Bill To (Customer)</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body">
+          <div class="field-row">
+            <div class="field">
+              <label>Customer Name <span class="req">*</span></label>
+              <input id="customerName" placeholder="Customer Name" value="Arjun Mishra" />
+            </div>
+            <div class="field">
+              <label>Contact No.</label>
+              <input id="customerPhone" placeholder="+91 XXXXX XXXXX" value="+91 8395886688" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Customer GSTIN</label>
+              <input id="customerGstin" placeholder="GSTIN (if registered)" style="text-transform:uppercase" />
+            </div>
+            <div class="field">
+              <label>Drug Lic. No.</label>
+              <input id="customerDrug" placeholder="Drug Lic. No." />
+            </div>
+          </div>
+          <div class="field">
+            <label>Address</label>
+            <textarea id="customerAddress" rows="2">Kamtaganj Bazar, pannatiari, Sultanpur, UP, 222302</textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>State <span class="req">*</span></label>
+              <select id="buyerState">
+                <option value="">— Select State —</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>State Code</label>
+              <input id="buyerStateCode" placeholder="e.g. 09" readonly />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Products ── -->
+      <section class="form-section" id="sec-products">
+        <div class="section-header" onclick="toggleSection('sec-products')">
+          <span class="section-icon">📦</span>
+          <span>Products / Items</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body">
+          <div id="products" class="products-list"></div>
+          <button class="btn btn-add" type="button" id="addProductBtn" onclick="addRow()">
+            <span>＋ Add Item</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ── Financial ── -->
+      <section class="form-section" id="sec-fin">
+        <div class="section-header" onclick="toggleSection('sec-fin')">
+          <span class="section-icon">💰</span>
+          <span>Financial &amp; Settlement</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body">
+          <div class="field-row">
+            <div class="field">
+              <label>Received Amount (₹)</label>
+              <input id="received" type="number" placeholder="0.00" value="0" min="0" step="0.01" />
+            </div>
+            <div class="field">
+              <label>Round Off (±₹)</label>
+              <input id="roundOff" type="number" step="0.01" placeholder="0.00" value="0" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Notes / Narration</label>
+            <textarea id="narration" rows="2" placeholder="Internal notes or special instructions…"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Bank Details ── -->
+      <section class="form-section" id="sec-bank">
+        <div class="section-header" onclick="toggleSection('sec-bank')">
+          <span class="section-icon">🏦</span>
+          <span>Bank Details</span>
+          <span class="chevron">▾</span>
+        </div>
+        <div class="section-body">
+          <div class="field-row">
+            <div class="field">
+              <label>Bank Name</label>
+              <input id="bankName" placeholder="e.g. SBI" />
+            </div>
+            <div class="field">
+              <label>Branch</label>
+              <input id="bankBranch" placeholder="Branch" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Account No.</label>
+              <input id="bankAccount" placeholder="Account Number" />
+            </div>
+            <div class="field">
+              <label>IFSC Code</label>
+              <input id="bankIfsc" placeholder="IFSC" style="text-transform:uppercase" />
+            </div>
+          </div>
+          <div class="field">
+            <label>UPI ID</label>
+            <input id="upiId" placeholder="example@upi" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Actions ── -->
+      <div class="actions-bar">
+        <button class="btn btn-primary" type="button" onclick="generateInvoice()">
+          <span>🔄</span> Refresh Preview
+        </button>
+        <button class="btn btn-secondary" type="button" onclick="printInvoice()">
+          <span>🖨️</span> Print
+        </button>
+        <button class="btn btn-accent" type="button" onclick="downloadPDF()">
+          <span>⬇️</span> PDF
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── PREVIEW ── -->
+    <main class="preview-area">
+      <div class="preview-toolbar">
+        <span class="preview-label">🔍 Live Preview</span>
+        <div class="gst-badge" id="gstBadge">Intrastate · CGST + SGST</div>
+      </div>
+
+      <!-- ════ INVOICE DOCUMENT ════ -->
+      <div id="invoice" class="invoice-doc">
+
+        <!-- Invoice Header -->
+        <div class="inv-header">
+          <div class="inv-seller-block">
+            <div class="inv-company-name" id="pSellerName">Amar Tatv Pharmacy</div>
+            <div class="inv-company-sub">
+              <span id="pSellerAddress">NEW GOVINDPURI 1282/1 KANKER KHERA MEERUT</span>
+            </div>
+            <div class="inv-company-meta">
+              <span>📞 <span id="pSellerPhone">8126300400</span></span>
+              <span>✉ <span id="pSellerEmail">amartatv@gmail.com</span></span>
+            </div>
+            <div class="inv-company-meta">
+              <span>GSTIN: <strong id="pSellerGstin">09ABRFA9484C1ZX</strong></span>
+              <span id="pSellerStateWrap">State: <strong id="pSellerState"></strong> [<span id="pSellerStateCode"></span>]</span>
+            </div>
+            <div class="inv-drug-wrap" id="pDrugWrap" style="display:none">
+              <span id="pDrug1Wrap" style="display:none">DL No. 1: <strong id="pSellerDrug1"></strong></span>
+              <span id="pDrug2Wrap" style="display:none">DL No. 2: <strong id="pSellerDrug2"></strong></span>
+            </div>
+          </div>
+          <div class="inv-title-block">
+            <div class="inv-title-badge">TAX INVOICE</div>
+            <div class="inv-meta-grid">
+              <div class="inv-meta-row"><span>Invoice No.</span><strong id="pInvoiceNo">128</strong></div>
+              <div class="inv-meta-row"><span>Date</span><strong id="pInvoiceDate">09-04-2026</strong></div>
+              <div class="inv-meta-row" id="pDueDateRow" style="display:none"><span>Due Date</span><strong id="pDueDate"></strong></div>
+              <div class="inv-meta-row" id="pPoRow" style="display:none"><span>PO / Ref</span><strong id="pPoNumber"></strong></div>
+              <div class="inv-meta-row"><span>Supply</span><strong id="pSupplyType">Intrastate</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="inv-divider"></div>
+
+        <!-- Bill To / Ship To -->
+        <div class="inv-parties">
+          <div class="inv-party-box">
+            <div class="inv-party-label">BILL TO</div>
+            <div class="inv-party-name" id="pCustomerName">Arjun Mishra</div>
+            <div class="inv-party-addr" id="pCustomerAddress">Kamtaganj Bazar, pannatiari, Sultanpur, UP, 222302</div>
+            <div class="inv-party-meta">
+              <span id="pCustomerPhoneWrap">📞 <span id="pCustomerPhone">+91 8395886688</span></span>
+            </div>
+            <div class="inv-party-meta" id="pCustGstinWrap" style="display:none">
+              GSTIN: <strong id="pCustomerGstin"></strong>
+            </div>
+            <div class="inv-party-meta" id="pCustDrugWrap" style="display:none">
+              DL No.: <strong id="pCustomerDrug"></strong>
+            </div>
+            <div class="inv-party-meta">
+              State: <strong id="pBuyerState">–</strong> [<span id="pBuyerStateCode">–</span>]
+            </div>
+          </div>
+          <div class="inv-party-box inv-payment-box">
+            <div class="inv-party-label">PAYMENT INFO</div>
+            <div class="inv-payment-terms" id="pPaymentTerms">Due on receipt</div>
+            <div id="pBankBlock" class="inv-bank-block" style="display:none">
+              <div id="pBankName"></div>
+              <div id="pBankBranch"></div>
+              <div id="pBankAccount"></div>
+              <div id="pBankIfsc"></div>
+              <div id="pUpiId"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <div class="inv-table-wrap">
+          <table class="inv-table" id="invoiceTable">
+            <thead id="invoiceThead">
+              <tr>
+                <th class="col-sr">#</th>
+                <th class="col-item">Item Description</th>
+                <th class="col-hsn">HSN/SAC</th>
+                <th class="col-uom">UOM</th>
+                <th class="col-qty">Qty</th>
+                <th class="col-price">Rate (₹)</th>
+                <th class="col-disc">Disc%</th>
+                <th class="col-taxable">Taxable (₹)</th>
+                <th class="col-gst">GST%</th>
+                <!-- dynamic: CGST+SGST or IGST -->
+                <th class="col-cgst" id="thCgst">CGST (₹)</th>
+                <th class="col-sgst" id="thSgst">SGST (₹)</th>
+                <th class="col-amount">Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceRows"></tbody>
+          </table>
+        </div>
+
+        <!-- GST Summary + Totals -->
+        <div class="inv-footer-grid">
+          <!-- GST Slab Summary -->
+          <div class="inv-tax-summary">
+            <div class="inv-section-title">TAX SUMMARY</div>
+            <table class="inv-summary-table" id="taxSummaryTable">
+              <thead>
+                <tr id="taxSummaryHead">
+                  <th>GST%</th>
+                  <th>Taxable</th>
+                  <th class="th-cgst">CGST</th>
+                  <th class="th-sgst">SGST</th>
+                  <th>Total Tax</th>
+                </tr>
+              </thead>
+              <tbody id="taxSummaryBody"></tbody>
+              <tfoot>
+                <tr id="taxSummaryFoot">
+                  <td><strong>Total</strong></td>
+                  <td id="sumTaxable">₹ 0.00</td>
+                  <td class="td-cgst" id="sumCgst">₹ 0.00</td>
+                  <td class="td-sgst" id="sumSgst">₹ 0.00</td>
+                  <td id="sumTotalTax">₹ 0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Totals Block -->
+          <div class="inv-totals">
+            <div class="inv-total-row">
+              <span>Sub Total</span>
+              <span id="subTotal">₹ 0.00</span>
+            </div>
+            <div class="inv-total-row">
+              <span id="labelCgst">CGST</span>
+              <span id="cgstAmount">₹ 0.00</span>
+            </div>
+            <div class="inv-total-row" id="sgstRow">
+              <span>SGST</span>
+              <span id="sgstAmount">₹ 0.00</span>
+            </div>
+            <div class="inv-total-row inv-total-row--discount" id="discountSummaryRow" style="display:none">
+              <span>Total Discount</span>
+              <span id="totalDiscountAmt">₹ 0.00</span>
+            </div>
+            <div class="inv-total-row inv-total-row--roundoff" id="roundOffRow" style="display:none">
+              <span>Round Off</span>
+              <span id="roundOffPreview">₹ 0.00</span>
+            </div>
+            <div class="inv-total-row inv-total-row--grand">
+              <span>Grand Total</span>
+              <span id="grandTotal">₹ 0.00</span>
+            </div>
+            <div class="inv-total-row inv-total-row--received">
+              <span>Received</span>
+              <span id="receivedPreview">₹ 0.00</span>
+            </div>
+            <div class="inv-total-row inv-total-row--balance">
+              <span>Balance Due</span>
+              <span id="balancePreview">₹ 0.00</span>
+            </div>
+            <div class="inv-amount-words">
+              <strong>Amount in Words:</strong><br />
+              <span id="amountWords">Zero Rupees Only</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms & Signature -->
+        <div class="inv-bottom">
+          <div class="inv-terms">
+            <div class="inv-section-title">TERMS &amp; CONDITIONS</div>
+            <ol>
+              <li>Goods once sold will not be taken back or exchanged.</li>
+              <li>Subject to local jurisdiction.</li>
+              <li>E. &amp; O.E.</li>
+            </ol>
+            <div id="pNarrationWrap" style="display:none">
+              <strong>Note:</strong> <span id="pNarration"></span>
+            </div>
+          </div>
+          <div class="inv-signature">
+            <div class="inv-section-title">FOR <span id="sigSellerName">Amar Tatv Pharmacy</span></div>
+            <div class="inv-sign-box">Authorised Signatory</div>
+          </div>
+        </div>
+
+      </div><!-- /invoice-doc -->
+    </main>
+  </div><!-- /app-shell -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
